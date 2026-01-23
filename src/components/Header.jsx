@@ -1,19 +1,45 @@
-// components/Header.js
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
-import './Header.css';
 
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useParams } from 'react-router-dom';
+import { Plus, Search, RefreshCw, Eye, Edit, Trash2, X, ArrowLeft, Calendar, User, Book, Globe, FileText, BookOpen, Menu, ChevronRight } from 'lucide-react';
+
+// API Configuration
+const API_URL = 'http://localhost:5000/api/books';
+
+// ============ Header Component ============
 const Header = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="header">
+    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="header-content">
         <Link to="/" className="logo">
-          <BookOpen size={32} />
+          <div className="logo-icon">
+            <BookOpen size={28} />
+          </div>
           <span className="logo-text">BookVault</span>
         </Link>
-        <nav className="nav">
-          <Link to="/" className="nav-link">Home</Link>
+        
+        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <Menu size={24} />
+        </button>
+
+        <nav className={`nav ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+          <Link to="/" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
+            <span>Home</span>
+            <div className="nav-link-underline"></div>
+          </Link>
+          <Link to="/" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
+            <span>Library</span>
+            <div className="nav-link-underline"></div>
+          </Link>
         </nav>
       </div>
     </header>

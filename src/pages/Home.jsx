@@ -1,13 +1,10 @@
-// pages/HomePage.js
-import React, { useState, useEffect } from 'react';
-import { Plus, Search, RefreshCw } from 'lucide-react';
-import BookTable from '../components/BookTable';
-import BookForm from '../components/BookForm';
-import LoadingSpinner from '../components/LoadingSpinner';
-import './HomePage.css';
+import { BookOpen, Plus, RefreshCw, Search } from "lucide-react";
+import { useState, useEffect } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
+import BookTable from "../components/BookTable";
+import BookForm from "../components/BookForm";
 
 const API_URL = 'http://localhost:5000/api/books';
-
 const HomePage = () => {
   const [books, setBooks] = useState([]);
   const [filteredBooks, setFilteredBooks] = useState([]);
@@ -51,7 +48,7 @@ const HomePage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bookData)
       });
-      
+
       if (response.ok) {
         await fetchBooks();
         setShowForm(false);
@@ -70,7 +67,7 @@ const HomePage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bookData)
       });
-      
+
       if (response.ok) {
         await fetchBooks();
         setShowForm(false);
@@ -86,10 +83,7 @@ const HomePage = () => {
   const handleDeleteBook = async (id) => {
     if (window.confirm('Are you sure you want to delete this book?')) {
       try {
-        const response = await fetch(`${API_URL}/${id}`, {
-          method: 'DELETE'
-        });
-        
+        const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
         if (response.ok) {
           await fetchBooks();
           alert('Book deleted successfully!');
@@ -114,8 +108,27 @@ const HomePage = () => {
   return (
     <div className="home-page">
       <div className="hero-section">
-        <h1 className="page-title">Book Inventory Management</h1>
-        <p className="page-subtitle">Manage your book collection with ease</p>
+        <div className="hero-content">
+          <h1 className="hero-title">
+            <span className="hero-title-line">Book Inventory</span>
+            <span className="hero-title-line">Management System</span>
+          </h1>
+          <p className="hero-subtitle">Professional library management for the digital age</p>
+          <div className="hero-stats">
+            <div className="stat-card">
+              <div className="stat-number">{books.length}</div>
+              <div className="stat-label">Total Books</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-number">{new Set(books.map(b => b.author)).size}</div>
+              <div className="stat-label">Authors</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-number">{new Set(books.map(b => b.genre)).size}</div>
+              <div className="stat-label">Genres</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="controls-section">
@@ -133,11 +146,11 @@ const HomePage = () => {
         <div className="action-buttons-group">
           <button className="btn-primary" onClick={() => setShowForm(true)}>
             <Plus size={20} />
-            Add New Book
+            <span>Add New Book</span>
           </button>
           <button className="btn-secondary" onClick={fetchBooks}>
             <RefreshCw size={20} />
-            Refresh
+            <span>Refresh</span>
           </button>
         </div>
       </div>
@@ -146,14 +159,16 @@ const HomePage = () => {
         <LoadingSpinner />
       ) : filteredBooks.length === 0 ? (
         <div className="empty-state">
-          <p>No books found. Add your first book to get started!</p>
+          <BookOpen size={64} className="empty-icon" />
+          <h3>No books found</h3>
+          <p>Start building your library by adding your first book</p>
+          <button className="btn-primary" onClick={() => setShowForm(true)}>
+            <Plus size={20} />
+            <span>Add Your First Book</span>
+          </button>
         </div>
       ) : (
-        <BookTable
-          books={filteredBooks}
-          onEdit={handleEdit}
-          onDelete={handleDeleteBook}
-        />
+        <BookTable books={filteredBooks} onEdit={handleEdit} onDelete={handleDeleteBook} />
       )}
 
       {showForm && (

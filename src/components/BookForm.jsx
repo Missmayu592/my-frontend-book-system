@@ -1,7 +1,5 @@
-// components/BookForm.js
-import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
-import './BookForm.css';
+import { X } from "lucide-react";
+import { useState, useEffect } from "react";
 
 const BookForm = ({ book, onSubmit, onClose }) => {
   const [formData, setFormData] = useState({
@@ -27,45 +25,23 @@ const BookForm = ({ book, onSubmit, onClose }) => {
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.title.trim()) {
-      newErrors.title = 'Title is required';
-    }
-
-    if (!formData.author.trim()) {
-      newErrors.author = 'Author is required';
-    }
-
+    if (!formData.title.trim()) newErrors.title = 'Title is required';
+    if (!formData.author.trim()) newErrors.author = 'Author is required';
     if (!formData.isbn.trim()) {
       newErrors.isbn = 'ISBN is required';
     } else if (!/^[\d-]+$/.test(formData.isbn)) {
       newErrors.isbn = 'ISBN must contain only numbers and dashes';
     }
-
-    if (!formData.publishedDate) {
-      newErrors.publishedDate = 'Published date is required';
-    }
-
-    if (!formData.publisher.trim()) {
-      newErrors.publisher = 'Publisher is required';
-    }
-
+    if (!formData.publishedDate) newErrors.publishedDate = 'Published date is required';
+    if (!formData.publisher.trim()) newErrors.publisher = 'Publisher is required';
     if (!formData.pages) {
       newErrors.pages = 'Pages is required';
     } else if (isNaN(formData.pages) || parseInt(formData.pages) <= 0) {
       newErrors.pages = 'Pages must be a positive number';
     }
-
-    if (!formData.genre.trim()) {
-      newErrors.genre = 'Genre is required';
-    }
-
-    if (!formData.language.trim()) {
-      newErrors.language = 'Language is required';
-    }
-
-    if (!formData.overview.trim()) {
-      newErrors.overview = 'Overview is required';
-    }
+    if (!formData.genre.trim()) newErrors.genre = 'Genre is required';
+    if (!formData.language.trim()) newErrors.language = 'Language is required';
+    if (!formData.overview.trim()) newErrors.overview = 'Overview is required';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -74,7 +50,6 @@ const BookForm = ({ book, onSubmit, onClose }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    // Clear error for this field
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
@@ -88,14 +63,15 @@ const BookForm = ({ book, onSubmit, onClose }) => {
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>{book ? 'Edit Book' : 'Add New Book'}</h2>
           <button className="close-btn" onClick={onClose}>
             <X size={24} />
           </button>
         </div>
+        
         <form onSubmit={handleSubmit} className="book-form">
           <div className="form-row">
             <div className="form-group">

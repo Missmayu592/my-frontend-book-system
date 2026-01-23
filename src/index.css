@@ -1,211 +1,119 @@
-:root {
---primary: #4f46e5;
---secondary: #6366f1;
---bg: #f9fafb;
---card: #ffffff;
---text: #111827;
-}
 
+/* ============================================
+   GLOBAL STYLES & CSS VARIABLES
+   ============================================ */
+:root {
+  --primary-color: #0A2540;
+  --secondary-color: #1A365D;
+  --accent-blue: #2E5A8A;
+  --accent-gold: #D4A574;
+  --text-primary: #0A2540;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --border-color: #E2E8F0;
+  --border-light: #F1F5F9;
+  --success-color: #059669;
+  --danger-color: #DC2626;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 6px 12px -2px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 * {
-box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
 
 body {
-margin: 0;
-font-family: "Segoe UI", sans-serif;
-background: linear-gradient(135deg, #eef2ff, #f9fafb);
-color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
-
-/* NAVBAR */.navbar a {
-color: white;
-text-decoration: none;
-font-weight: 600;
-padding: 8px 14px;
-border-radius: 8px;
-transition: background 0.3s ease;
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-
-.navbar a:hover {
-background: rgba(255, 255, 255, 0.2);
+.main-content {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease;
 }
 
-
-/* PAGE CONTAINER */
-.container {
-max-width: 1200px;
-margin: auto;
-padding: 25px;
-}
-
-.navbar a {
-color: white;
-text-decoration: none;
-font-weight: 600;
-padding: 8px 14px;
-border-radius: 8px;
-transition: background 0.3s ease;
-}
-
-
-.navbar a:hover {
-background: rgba(255, 255, 255, 0.2);
-}
-
-
-/* PAGE CONTAINER */
-.container {
-max-width: 1200px;
-margin: auto;
-padding: 25px;
-}
-
-
-
-/* TABLE */
-.table-container {
-background: var(--card);
-border-radius: 14px;
-overflow-x: auto;
-max-height: 450px;
-overflow-y: auto;
-box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-animation: fadeIn 0.6s ease;
-}
-
-
-table {
-width: 100%;
-border-collapse: collapse;
-}
-th {
-position: sticky;
-top: 0;
-background: #eef2ff;
-padding: 14px;
-text-align: left;
-font-size: 14px;
-}
-
-
-td {
-padding: 14px;
-border-bottom: 1px solid #e5e7eb;
-}
-
-
-tr:hover {
-background: #f3f4f6;
-transition: background 0.3s ease;
-}
-
-
-/* BUTTONS */
-button {
-padding: 8px 14px;
-border-radius: 8px;
-border: none;
-font-weight: 600;
-cursor: pointer;
-transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-
-button:hover {
-transform: translateY(-2px);
-box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-
-button:nth-child(1) {
-background: #10b981;
-color: white;
-}
-
-
-button:nth-child(2) {
-background: #f59e0b;
-color: white;
-}
-
-
-button:nth-child(3) {
-background: #ef4444;
-color: white;
-}
-
-
-/* FORM */
-.form {background: var(--card);
-padding: 25px;
-border-radius: 16px;
-max-width: 420px;
-margin: 40px auto;
-display: flex;
-flex-direction: column;
-gap: 14px;
-box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
-animation: slideUp 0.6s ease;
-}
-
-
-.form input,
-.form textarea {
-padding: 12px 14px;
-border-radius: 10px;
-border: 1px solid #d1d5db;
-font-size: 14px;
-}
-
-
-.form input:focus,
-.form textarea:focus {
-outline: none;
-border-color: var(--primary);
-box-shadow: 0 00 2px rgba(79, 70, 229, 0.2);
-}
-
-
-.form button {
-background: linear-gradient(90deg, var(--primary), var(--secondary));
-color: white;
-}
-
-
-/* DETAILS CARD */
-.details {
-background: var(--card);
-max-width: 600px;
-margin: 40px auto;
-padding: 30px;
-border-radius: 20px;
-box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
-animation: fadeIn 0.5s ease;
-}
-
-
-.details h2 {
-margin-bottom: 15px;
-color: var(--primary);
-}
-.details p {
-line-height: 1.7;
-}
-
-
-/* ANIMATIONS */
+/* ============================================
+   ANIMATIONS
+   ============================================ */
 @keyframes fadeIn {
-from {
-opacity: 0;
-transform: translateY(10px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
